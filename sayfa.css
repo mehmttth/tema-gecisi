@@ -1,0 +1,27 @@
+/* Yalnız bu tanıtım sayfası için. Projene gerekmez. */
+:root { --zemin: #ffffff; --yazi: #17181a; --soluk: #5c5f66; --kod: #f3f3f1; color-scheme: light; }
+[data-theme="dark"] { --zemin: #17181a; --yazi: #f0f0ee; --soluk: #a5a8af; --kod: #222427; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--zemin); color: var(--yazi); font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+main { max-width: 720px; margin: 0 auto; padding: clamp(64px, 16vh, 160px) 24px 96px; }
+h1 { margin: 0; font-size: clamp(2.75rem, 9vw, 4.5rem); font-weight: 650; line-height: 1.05; letter-spacing: -.035em; }
+h1 + p { max-width: 42ch; margin: 20px 0 36px; color: var(--soluk); font-size: 1.25rem; line-height: 1.5; }
+h2 { margin: clamp(72px, 16vh, 140px) 0 8px; font-size: 1.5rem; letter-spacing: -.015em; }
+a { color: inherit; text-underline-offset: 3px; }
+code { font: .9em/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; }
+p code { white-space: nowrap; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--yazi); outline-offset: 3px; }
+#tema { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 28px 0 22px; border: 0; border-radius: 30px; background: var(--yazi); color: var(--zemin); font-size: 1.125rem; font-weight: 600; }
+#tema svg > circle, #tema mask circle { transition: r .32s, cx .32s, cy .32s; }
+#tema svg > path { transform-origin: 12px 12px; transition: scale .32s, rotate .32s; }
+[aria-pressed="true"] svg > circle { r: 8px; }
+[aria-pressed="true"] mask circle { r: 7px; cx: 16px; cy: 8.5px; }
+[aria-pressed="true"] svg > path { scale: 0; rotate: 60deg; }
+figure { margin: 22px 0; border-radius: 12px; background: var(--kod); overflow: hidden; }
+figcaption { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 0 20px; color: var(--soluk); font-size: .9375rem; }
+figcaption button { min-height: 40px; padding: 0 12px; border: 0; background: none; color: var(--yazi); font-weight: 600; }
+pre { margin: 0; padding: 10px 20px 20px; max-height: 420px; overflow: auto; font-size: .9375rem; }
+pre:focus-visible { outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

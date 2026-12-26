@@ -1,0 +1,12 @@
+/* Kavisli tema geçişi. Yeni sayfanın zemini --zemin değişkeninden gelir; kendi değişkeninle değiştir. */
+.tema-golge { position: fixed; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; view-transition-name: tema-golge; }
+
+[data-tema-gecisi]::view-transition-old(root),
+[data-tema-gecisi]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* 24px pay: bulanıklık ekran kenarında eski temayı göstermesin. JS'teki PAY ile aynı olmalı. */
+[data-tema-gecisi]::view-transition-new(root) {
+  box-sizing: border-box; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px);
+  padding: 24px; background: var(--zemin);
+}
+[data-tema-gecisi]::view-transition-group(tema-golge) { z-index: 1; animation: none; box-shadow: 0 0 34px 2px rgb(0 0 0 / .38); }

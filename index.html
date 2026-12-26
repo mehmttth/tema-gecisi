@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema geçişi</title>
+  <meta name="description" content="Açık ve koyu tema arasında kavisli geçiş. İki küçük dosya, bağımlılık yok.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4f4f2'/%3E%3Cpath d='M7 0h4q10 0 10 13T5 32q-5 0-5-7V7q0-7 7-7' fill='%2317181a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tema-gecisi.css">
+  <link rel="stylesheet" href="sayfa.css">
+  <script>document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';</script>
+</head>
+<body>
+  <main>
+    <h1>Tema geçişi</h1>
+    <p>Yeni tema kenardan ince bir dilim olarak girer, şişip kavise döner, sayfa bulanıktan netleşir.</p>
+    <button type="button" id="tema" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><mask id="ay"><path d="M0 0h24v24H0z" fill="#fff"/><circle cx="12" cy="12" r="0"/></mask><circle cx="12" cy="12" r="5" fill="currentColor" mask="url(#ay)"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg>
+      Koyu tema
+    </button>
+
+    <h2>Kullanım</h2>
+    <p>Aşağıdaki iki dosyayı projene ekle. CSS'teki <code>--zemin</code> yerine kendi zemin değişkenini yaz.</p>
+    <figure data-ad="Çağırma"><pre tabindex="0"><code>import { temaGecisi } from './tema-gecisi.js';
+
+const kok = document.documentElement;
+
+dugme.addEventListener('click', () =&gt; {
+  const yeni = kok.dataset.theme === 'dark' ? 'light' : 'dark';
+  temaGecisi(() =&gt; { kok.dataset.theme = yeni; });
+});</code></pre></figure>
+    <figure data-ad="tema-gecisi.css"><pre tabindex="0"><code></code></pre></figure>
+    <figure data-ad="tema-gecisi.js"><pre tabindex="0"><code></code></pre></figure>
+    <p>Sağdan girsin istersen <code>{ from: 'right' }</code>, süre için <code>{ duration: 620 }</code> ver. View Transitions desteklemeyen tarayıcıda ve hareketi azaltmış kullanıcıda tema doğrudan değişir.</p>
+    <p><a href="https://github.com/mehmttth/tema-gecisi">GitHub'da gör</a></p>
+  </main>
+  <script type="module" src="sayfa.js"></script>
+</body>
+</html>
